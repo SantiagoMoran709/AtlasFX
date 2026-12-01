@@ -29,7 +29,8 @@ export interface Asset {
   generated?: 'title';
   metadata?: MediaMetadata;
 }
-export const TITLE_FONTS = ['Inter', 'Arial', 'Georgia', 'Verdana', 'Trebuchet MS', 'Courier New'] as const;
+export const TITLE_FONTS = ['Inter', 'Arial', 'Georgia', 'Verdana', 'Trebuchet MS', 'Courier New',
+  'Bahnschrift', 'Cambria', 'Candara', 'Comic Sans MS', 'Consolas', 'Gabriola', 'Impact', 'Segoe UI', 'Tahoma', 'Times New Roman'] as const;
 export const TITLE_PRESETS = ['subtitle', 'opening', 'lowerThird'] as const;
 export type TitlePreset = (typeof TITLE_PRESETS)[number];
 
@@ -803,7 +804,6 @@ function addTextClips(
         ...createClip(asset, start),
         id: id ?? uid(),
         title,
-        ...(kind === 'opening' ? {fadeIn: SECOND / 2} : {}),
         ...(kind === 'lowerThird' ? {fadeIn: 350000, fadeOut: 350000} : {}),
       });
     }

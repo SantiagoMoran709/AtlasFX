@@ -1,6 +1,6 @@
 import type { ChromaKey } from '@corte/core';
 
-type Visual = HTMLVideoElement | HTMLImageElement;
+type Visual = HTMLVideoElement | HTMLImageElement | ImageBitmap;
 type RGB = [number, number, number];
 
 function normalize(r: number, g: number, b: number): RGB {
@@ -17,11 +17,12 @@ const fragment = `
   precision mediump float;
   varying mediump vec2 uv;
   uniform sampler2D frame;
+  uniform bool bitmapFlip;
   uniform vec3 key;
   uniform vec3 controls;
   uniform vec3 spillChannel;
   void main() {
-    vec4 pixel = texture2D(frame, uv);
+    vec4 pixel = texture2D(frame, vec2(uv.x, bitmapFlip ? 1.0-uv.y : uv.y));
     vec3 rgb = pixel.rgb;
     float distanceToKey = distance(rgb / max(dot(rgb, vec3(1.0)), 0.04), key);
     float outer = controls.x + max(controls.y, 0.001);
@@ -96,6 +97,7 @@ function setupGpu() {
       texture,
       program,
       limit: gl.getParameter(gl.MAX_TEXTURE_SIZE) as number,
+      bitmapFlip: gl.getUniformLocation(program, 'bitmapFlip'),
       key: gl.getUniformLocation(program, 'key'),
       controls: gl.getUniformLocation(program, 'controls'),
       spillChannel: gl.getUniformLocation(program, 'spillChannel'),
@@ -136,6 +138,7 @@ export class ChromaRenderer {
       const { gl, canvas } = gpu;
       setSize(canvas, width, height);
       gl.viewport(0, 0, width, height);
+      gl.uniform1i(gpu.bitmapFlip, typeof ImageBitmap !== "undefined" && source instanceof ImageBitmap ? 1 : 0);
       gl.uniform3f(gpu.key, ...rgb);
       gl.uniform3f(gpu.controls, key.tolerance, key.softness, key.spill);
       gl.uniform3f(

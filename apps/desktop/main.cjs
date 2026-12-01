@@ -4,6 +4,8 @@ const { realpathSync } = require('node:fs');
 const { fileURLToPath } = require('node:url');
 const { installSpeech } = require('./speech.cjs');
 const { installFFmpeg } = require('./ffmpeg.cjs');
+const { installProjectFiles } = require('./projects.cjs');
+const { installMediaFiles } = require('./media-files.cjs');
 const renderer = path.join(__dirname, app.isPackaged ? 'dist' : '../web/dist');
 const editorFile = path.join(renderer,'index.html');
 function isEditorUrl(url) {
@@ -19,6 +21,8 @@ if (!app.requestSingleInstanceLock()) app.quit();
 let mainWindow;
 const isEditor = event =>
   event.sender===mainWindow?.webContents && event.senderFrame===event.sender.mainFrame && isEditorUrl(event.senderFrame?.url);
+installProjectFiles(ipcMain,isEditor,()=>mainWindow,app,dialog);
+installMediaFiles(ipcMain,isEditor,app);
 const stopSpeech = installSpeech(ipcMain,isEditor);
 const discardExport = installFFmpeg(ipcMain,isEditor,app);
 app.on('before-quit', stopSpeech);

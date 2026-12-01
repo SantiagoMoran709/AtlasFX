@@ -1,6 +1,6 @@
 # AtlasFX
 
-[![Descargar AtlasFX para Windows](https://img.shields.io/badge/DESCARGAR_ATLASFX-PARA_WINDOWS-2F7466?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/SantiagoMoran709/AtlasFX/releases/download/v0.1.1/AtlasFX-0.1.1-Windows-x64.zip)
+[![Descargar AtlasFX para Windows](https://img.shields.io/badge/DESCARGAR_ATLASFX-PARA_WINDOWS-2F7466?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/SantiagoMoran709/AtlasFX/releases/download/v0.1.2/AtlasFX-0.1.2-Windows-x64.zip)
 
 **Descargá el ZIP, extraé toda la carpeta y abrí `AtlasFX.exe`.**
 
@@ -10,7 +10,7 @@ Editor de video multipista para web y escritorio. Incluye interfaz en español, 
 
 ## Descargar y abrir en Windows x64
 
-Descarga el ZIP **AtlasFX-0.1.1-Windows-x64.zip** desde [GitHub Releases](https://github.com/SantiagoMoran709/AtlasFX/releases/latest). La opción **Code → Download ZIP** descarga el código fuente.
+Descarga el ZIP **AtlasFX-0.1.2-Windows-x64.zip** desde [GitHub Releases](https://github.com/SantiagoMoran709/AtlasFX/releases/latest). La opción **Code → Download ZIP** descarga el código fuente.
 En el equipo de destino, extrae todo el ZIP y abre `AtlasFX/AtlasFX.exe`.
 El paquete incluye Electron y el editor compilado y funciona sin instalar Node.js o pnpm.
 Conserva juntos los archivos de la carpeta extraída.
@@ -61,7 +61,7 @@ Abre `site/index.html` directamente o usa `site/` como carpeta pública de un en
 
 ## Interfaz de edición
 
-La biblioteca de proyectos ocupa una pantalla completa, con miniaturas locales, búsqueda, orden por fecha o nombre y vistas de cuadrícula/lista. **Nuevo proyecto** permite elegir un nombre antes de abrir el editor. La selección de un proyecto se confirma con **Abrir proyecto** o doble clic.
+La biblioteca de proyectos ocupa una pantalla completa, con miniaturas locales, búsqueda, orden por fecha o nombre y vistas de cuadrícula/lista. **Nuevo proyecto** pide un nombre y la ubicación del archivo `.vedit` antes de abrir el editor; cancelar el selector no crea el proyecto. La selección de un proyecto se confirma con **Abrir proyecto** o doble clic.
 
 La interfaz utiliza una paleta de negro y gris neutro con acento turquesa y un único archivo de tema (`apps/web/src/theme.css`). Los clips de video, imagen y audio se distinguen por azul desaturado, lavanda y verde salvia, respectivamente.
 
@@ -99,9 +99,9 @@ Esta opción conserva la composición y mezcla de AtlasFX, captura en tiempo rea
 
 ## Guardado y medios
 
-Los proyectos y copias de los medios se guardan en IndexedDB con autoguardado tras las ediciones (600 ms de espera). La pantalla de proyectos permite crear, abrir y eliminar proyectos locales. Eliminar un proyecto de la lista no elimina sus medios de la caché.
+Los proyectos se guardan en IndexedDB y en el archivo `.vedit` elegido, con autoguardado tras las ediciones (600 ms de espera). En escritorio los medios importados se vinculan a su archivo original, sin copiar videos completos a la biblioteca. En navegadores con acceso a archivos, **Importar medios** también conserva una referencia al original; mantené los permisos al reabrir. Conservá los archivos en su ubicación o usá **Reubicar** si los movés. Los medios anteriores siguen siendo compatibles. Las capturas y archivos pequeños sin acceso persistente se guardan por bloques en IndexedDB; para archivos de más de 512 MB, usá el selector compatible o AtlasFX.exe en lugar de arrastrarlos al navegador. La pantalla de proyectos permite crear, abrir y eliminar proyectos locales. Eliminar un proyecto de la lista no elimina sus medios de la caché.
 
-**Guardar proyecto** conserva el estado en IndexedDB. **Archivo → Descargar proyecto como .vedit** descarga un JSON validado y versionado. Incluye los parámetros de edición y referencias a medios, pero no los archivos originales. Para trasladarlo a otro equipo, conserva los originales y usa **Reubicar** sobre los medios faltantes. No borres los datos del navegador sin tener estos respaldos. No hay subida de video a un servidor.
+**Guardar proyecto** guarda el estado en IndexedDB y en la ubicación elegida; los proyectos anteriores piden ubicación al guardarlos por primera vez. **Archivo → Descargar proyecto como .vedit** descarga un JSON validado y versionado. Incluye los parámetros de edición y referencias a medios, pero no los archivos originales. Para trasladarlo a otro equipo, conserva los originales y usa **Reubicar** sobre los medios faltantes. No borres los datos del navegador sin tener estos respaldos. No hay subida de video a un servidor.
 
 ## Estructura
 

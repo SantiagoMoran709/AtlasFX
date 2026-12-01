@@ -27,9 +27,10 @@ function describeMovie(movie: Movie): MediaMetadata {
   };
 }
 
-export async function readMp4Metadata(
-  blob: Blob,
-): Promise<MediaMetadata | undefined> {
+export async function readMp4Metadata(blob: {
+  size: number;
+  slice(start: number, end: number): { arrayBuffer(): Promise<ArrayBuffer> };
+}): Promise<MediaMetadata | undefined> {
   const parser = createFile(false);
   let metadata: MediaMetadata | undefined;
   let invalid = false;

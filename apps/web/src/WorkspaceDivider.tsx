@@ -1,7 +1,7 @@
 import { useRef, type RefObject } from 'react';
 import { useViewport } from './useViewport';
 
-export function WorkspaceDivider({ panel }: { panel: RefObject<HTMLDivElement> }) {
+export function WorkspaceDivider({ panel, portrait }: { panel: RefObject<HTMLDivElement>; portrait: boolean }) {
   const { height } = useViewport(panel);
   const drag = useRef<{ y: number; height: number }>();
 
@@ -11,7 +11,8 @@ export function WorkspaceDivider({ panel }: { panel: RefObject<HTMLDivElement> }
     const style = getComputedStyle(element);
     const min = parseFloat(style.minHeight);
     const max = parseFloat(style.maxHeight);
-    element.style.height = `${Math.max(min, Math.min(max, value))}px`;
+    const height = `${Math.max(min, Math.min(max, value))}px`;
+    element.style.setProperty(portrait ? '--portrait-dock-height' : '--dock-height', height);
   }
 
   return <div className="workspace-divider" role="separator" tabIndex={0}

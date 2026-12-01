@@ -22,9 +22,10 @@ export function Inspector({project:p,disabled,engine,onSeparateAudio,canSeparate
       {!title&&<>
         {field('Posición horizontal (%)',clip.x??50,n=>apply(d=>setClipProps(d,clip.id,{x:n})),{min:0,max:100,step:1})}
         {field('Posición vertical (%)',clip.y??50,n=>apply(d=>setClipProps(d,clip.id,{y:n})),{min:0,max:100,step:1})}
+      </>}
         {field('Ancho (%)',(clip.scaleX??1)*100,n=>apply(d=>setClipProps(d,clip.id,{scaleX:n/100})),{min:10,max:400,step:5})}
         {field('Alto (%)',(clip.scaleY??1)*100,n=>apply(d=>setClipProps(d,clip.id,{scaleY:n/100})),{min:10,max:400,step:5})}
-      </>}{field('Escala (%)',clip.scale*100,n=>apply(d=>setClipProps(d,clip.id,{scale:n/100})),{min:10,max:400,step:5})}{field('Rotación (°)',clip.rotation,n=>apply(d=>setClipProps(d,clip.id,{rotation:n})),{min:-360,max:360})}{field('Opacidad (%)',clip.opacity*100,n=>apply(d=>setClipProps(d,clip.id,{opacity:n/100})),{min:0,max:100})}</fieldset>:<p className="hint">Selecciona un clip visual para cambiar su escala, posición o rotación.</p>}
+        {field('Escala (%)',clip.scale*100,n=>apply(d=>setClipProps(d,clip.id,{scale:n/100})),{min:10,max:400,step:5})}{field('Rotación (°)',clip.rotation,n=>apply(d=>setClipProps(d,clip.id,{rotation:n})),{min:-360,max:360})}{field('Opacidad (%)',clip.opacity*100,n=>apply(d=>setClipProps(d,clip.id,{opacity:n/100})),{min:0,max:100})}</fieldset>:<p className="hint">Selecciona un clip visual para cambiar su escala, posición o rotación.</p>}
   </aside>;
   return <aside className="inspector"><div className="panel-heading"><span><SlidersHorizontal size={15}/> Inspector</span><span className="tiny muted">{clip?'CLIP':'PROYECTO'}</span></div>
     {clip&&asset?<><div className="inspector-selection"><div className="file-icon"><Film/></div><div><strong>{asset.name}</strong><span>{title?'Texto editable':kind==='image'?'Imagen':kind==='audio'?'Audio':clip.audioDetached?'Video · Audio separado':'Video'}{!title&&' · '}{!title&&(kind!=='audio'&&asset.width?`${asset.width} × ${asset.height}`:'Estéreo / mono')}</span></div></div>

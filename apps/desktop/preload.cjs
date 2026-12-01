@@ -1,4 +1,4 @@
-const {contextBridge,ipcRenderer}=require('electron');
+const {contextBridge,ipcRenderer,webUtils}=require('electron');
 
 contextBridge.exposeInMainWorld('atlasfxFFmpeg',{
   available:()=>ipcRenderer.invoke('atlasfx:ffmpeg-available'),
@@ -25,4 +25,17 @@ contextBridge.exposeInMainWorld('atlasfxSpeech',{
   languages:()=>ipcRenderer.invoke('atlasfx:speech-languages'),
   transcribe:(wav,language)=>ipcRenderer.invoke('atlasfx:speech-transcribe',wav,language),
   cancel:()=>ipcRenderer.invoke('atlasfx:speech-cancel'),
+});
+
+contextBridge.exposeInMainWorld('atlasfxProjects',{
+  choose:(json,protectId)=>ipcRenderer.invoke('atlasfx:project-choose',json,protectId),
+  location:id=>ipcRenderer.invoke('atlasfx:project-location',id),
+  save:(json,previous)=>ipcRenderer.invoke('atlasfx:project-save',json,previous),
+});
+
+contextBridge.exposeInMainWorld('atlasfxMedia',{
+  link:(id,file)=>ipcRenderer.invoke('atlasfx:media-link',id,webUtils.getPathForFile(file)),
+  path:file=>webUtils.getPathForFile(file),
+  source:id=>ipcRenderer.invoke('atlasfx:media-source',id),
+  read:(id,start,end)=>ipcRenderer.invoke('atlasfx:media-read',id,start,end),
 });

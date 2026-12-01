@@ -77,6 +77,8 @@ export function RenderPreview({result, notice, onBack, onSave}: {
         onError={()=>setError(true)}/>}
       <dl className="render-stats">
         <div><dt>Resolución del archivo</dt><dd>{size||'—'}</dd></div>
+        <div><dt>Composición media / máxima</dt><dd>{result.meanRenderMs.toFixed(1)} / {result.maxRenderMs.toFixed(1)} ms</dd></div>
+        <div><dt>Cuadros de la secuencia omitidos al componer</dt><dd>{result.skippedTimelineFrames}</dd></div>
         <div><dt>FPS objetivo</dt><dd>{result.fps}</dd></div>
         <div><dt>FPS observados</dt><dd>{stats?.fps?.toFixed(1)??'—'}</dd></div>
         <div><dt>Descartes del reproductor</dt><dd>{stats?.dropped??'—'}</dd></div>

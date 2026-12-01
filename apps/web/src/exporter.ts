@@ -26,9 +26,9 @@ export function formats(native=false) {
 export type ExportFit = 'contain'|'cover';
 export interface ExportFrame {width:number;height:number;fit:ExportFit;ignoreProjectFraming?:boolean}
 export const exportFrames=[
-  {id:'tiktok',label:'TikTok · Vertical',width:1080,height:1920,fit:'contain'},
-  {id:'reels',label:'Instagram · Reels',width:1080,height:1920,fit:'contain'},
-  {id:'instagram',label:'Instagram · Publicación vertical',width:1080,height:1350,fit:'contain'},
+  {id:'tiktok',label:'TikTok · Vertical',width:1080,height:1920,fit:'cover'},
+  {id:'reels',label:'Instagram · Reels',width:1080,height:1920,fit:'cover'},
+  {id:'instagram',label:'Instagram · Publicación vertical',width:1080,height:1350,fit:'cover'},
   {id:'square',label:'Instagram · Publicación cuadrada',width:1080,height:1080,fit:'contain'},
   {id:'youtube',label:'YouTube · Horizontal',width:1920,height:1080,fit:'contain'},
   {id:'cinema',label:'Cine · Panorámico 2.39:1',width:1920,height:804,fit:'cover',ignoreProjectFraming:true},
@@ -91,8 +91,12 @@ export function drawExportFrame(ctx:CanvasRenderingContext2D,source:HTMLCanvasEl
 
 export interface ExportOptions {width:number;height:number;fps:number;bitrate:number;mime:string;frame?:ExportFrame;native?:boolean}
 export interface ExportResult {
+  peakQueuedBytes:number;
   blob: Blob;
   renderGaps: number;
+  meanRenderMs:number;
+  maxRenderMs:number;
+  skippedTimelineFrames:number;
   firstRenderGap?: number;
 }
 
@@ -112,33 +116,34 @@ function warmUp(signal:AbortSignal) {
 }
 
 export async function exportVideo(project:Project,resources:Record<string,MediaResource>,options:ExportOptions,signal:AbortSignal,onProgress:(progress:number)=>void,onNotice?:(message:string)=>void):Promise<ExportResult>{
-  const result=await recordVideo(project,resources,options,signal,
-    options.native?value=>onProgress(value*.85):onProgress,onNotice);
-  if(!options.native)return result;
-  try {
-    const blob=await encodeNative(result.blob,options,signal,onProgress);
-    return {...result,blob};
-  } catch(error) {
-    signal.throwIfAborted();
-    throw new Error(`Falló la codificación con FFmpeg. ${error instanceof Error?error.message:String(error)}`);
+  const chunks:Blob[]=[];
+  if(!options.native){
+    const stats=await recordVideo(project,resources,options,signal,onProgress,chunk=>{chunks.push(chunk);},onNotice);
+    return {...stats,blob:new Blob(chunks,{type:chunks[0].type||options.mime})};
   }
-}
 
-async function encodeNative(input:Blob,options:ExportOptions,signal:AbortSignal,onProgress:(progress:number)=>void){
   const bridge=window.atlasfxFFmpeg;
   if(!bridge)throw new Error('FFmpeg requiere la aplicación de escritorio.');
   signal.throwIfAborted();
-  const cancel=()=>{void bridge.discard().catch(()=>{});};
+  let ownsJob=false;
+  let disposal:Promise<void>|undefined;
+  const discard=()=>{
+    if(ownsJob)disposal??=bridge.discard();
+    return disposal;
+  };
+  const cancel=()=>{void discard()?.catch(()=>{});};
   signal.addEventListener('abort',cancel,{once:true});
   try {
     await bridge.start(options.bitrate,options.fps);
+    ownsJob=true;
     signal.throwIfAborted();
-    const chunkSize=1024*1024;
-    for(let offset=0;offset<input.size;offset+=chunkSize){
-      signal.throwIfAborted();
-      await bridge.write(await input.slice(offset,offset+chunkSize).arrayBuffer());
-      onProgress(.85+.1*Math.min(1,(offset+chunkSize)/input.size));
-    }
+    const write=async(chunk:Blob)=>{
+      for(let offset=0;offset<chunk.size;offset+=1024*1024){
+        signal.throwIfAborted();
+        await bridge.write(await chunk.slice(offset,offset+1024*1024).arrayBuffer());
+      }
+    };
+    const stats=await recordVideo(project,resources,options,signal,value=>onProgress(value*.9),write,onNotice);
     signal.throwIfAborted();
     const size=await bridge.finish();
     if(!size)throw new Error('FFmpeg no produjo un archivo.');
@@ -152,14 +157,14 @@ async function encodeNative(input:Blob,options:ExportOptions,signal:AbortSignal,
     }
     signal.throwIfAborted();
     onProgress(1);
-    return new Blob(parts,{type:'video/mp4'});
+    return {...stats,blob:new Blob(parts,{type:'video/mp4'})};
   } finally {
     signal.removeEventListener('abort',cancel);
-    await bridge.discard();
+    await discard();
   }
 }
 
-async function recordVideo(project:Project,resources:Record<string,MediaResource>,options:ExportOptions,signal:AbortSignal,onProgress:(progress:number)=>void,onNotice?:(message:string)=>void):Promise<ExportResult>{
+async function recordVideo(project:Project,resources:Record<string,MediaResource>,options:ExportOptions,signal:AbortSignal,onProgress:(progress:number)=>void,write:(chunk:Blob)=>void|Promise<void>,onNotice?:(message:string)=>void):Promise<Omit<ExportResult,'blob'>>{
   signal.throwIfAborted();
   const duration=endTime(project);if(!duration)throw new Error('Agrega clips antes de exportar.');
   if(Object.keys(project.assets).some(id=>!project.assets[id].generated&&project.tracks.some(t=>t.clips.some(c=>c.assetId===id))&&!resources[id]))throw new Error('Reubica los medios faltantes antes de exportar.');
@@ -183,24 +188,57 @@ async function recordVideo(project:Project,resources:Record<string,MediaResource
     if(project.tracks.some(track=>track.clips.some(clip=>clip.title?.font==='Inter'))){
       await document.fonts.load('36px Inter').catch(()=>{});
     }
-    const scheduled=await engine.prepareExportAudio(project,resources,signal);if(!scheduled)onNotice?.('Este proyecto usa audio en streaming por su tamaño o códec. Puede presentar cortes: revisa el archivo exportado antes de compartirlo.');stream=(output??canvas).captureStream(options.fps);audio.getAudioTracks().forEach(t=>stream!.addTrack(t));
+    const scheduled=await engine.prepareExportAudio(project,resources,signal);if(!scheduled)onNotice?.('Este proyecto usa audio en streaming por su tamaño o códec. Puede presentar cortes: revisa el archivo exportado antes de compartirlo.');
+    stream=(output??canvas).captureStream(options.fps);audio.getAudioTracks().forEach(t=>stream!.addTrack(t));
     recorder=new MediaRecorder(stream,{mimeType:options.mime,videoBitsPerSecond:options.bitrate,audioBitsPerSecond:192000});
-    const chunks:Blob[]=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    let written=0;
+    let queuedBytes=0;
+    let peakQueuedBytes=0;
+    let pending=Promise.resolve();
+    recorder.ondataavailable=event=>{
+      const chunk=event.data;
+      if(!chunk.size||failure||signal.aborted)return;
+      queuedBytes+=chunk.size;
+      peakQueuedBytes=Math.max(peakQueuedBytes,queuedBytes);
+      if(queuedBytes>32*1024*1024){
+        failure=new Error('El destino no pudo escribir el video al ritmo de captura. Probá una calidad inferior.');
+        if(recorder?.state==='recording')recorder.stop();
+        return;
+      }
+      pending=pending.then(async()=>{
+        if(!signal.aborted&&!failure){await write(chunk);written+=chunk.size;}
+      }).catch(error=>{
+        failure=error instanceof Error?error:new Error(String(error));
+        if(recorder?.state==='recording')recorder.stop();
+      }).finally(()=>{queuedBytes-=chunk.size;});
+    };
     render(0,false);
-    // Warm up browser media decoders before the recorder's clock starts.
     await warmUp(signal);
-    render(0,false);
+    await engine.prepareFirstFrame(()=>render(0,false),signal);
     if(failure)throw failure;
     signal.throwIfAborted();
-    return await new Promise<ExportResult>((resolve,reject)=>{
+    return await new Promise<Omit<ExportResult,'blob'>>((resolve,reject)=>{
       let previousTime=0;
+      let previousFrame=-1;
+      let samples=0;
+      let totalRenderMs=0;
+      let maxRenderMs=0;
+      let skippedTimelineFrames=0;
       let lastProgressTime=0;
       let renderGaps=0;
       let firstRenderGap:number|undefined;
       const abort=()=>{if(recorder!.state!=='inactive')recorder!.stop();};
       signal.addEventListener('abort',abort,{once:true});
       recorder!.onerror=()=>{failure??=new Error('El navegador no pudo codificar el video. Prueba otra resolución o formato.');if(recorder!.state!=='inactive')recorder!.stop();};
-      recorder!.onstop=()=>{signal.removeEventListener('abort',abort);cancelAnimationFrame(animationFrame);if(signal.aborted)reject(signal.reason);else if(failure)reject(failure);else if(!chunks.length)reject(new Error('La exportación no generó datos de video.'));else {onProgress(1);resolve({blob:new Blob(chunks,{type:recorder!.mimeType||options.mime}),renderGaps,firstRenderGap});}};
+      recorder!.onstop=async()=>{
+        cancelAnimationFrame(animationFrame);
+        await pending;
+        signal.removeEventListener('abort',abort);
+        if(signal.aborted)reject(signal.reason);
+        else if(failure)reject(failure);
+        else if(!written)reject(new Error('La exportación no generó datos de video.'));
+        else {onProgress(1);resolve({peakQueuedBytes,renderGaps,firstRenderGap,meanRenderMs:samples?totalRenderMs/samples:0,maxRenderMs,skippedTimelineFrames});}
+      };
       let start:number;
       try {
         recorder!.start(1000);
@@ -220,7 +258,15 @@ async function recordVideo(project:Project,resources:Record<string,MediaResource
         previousTime=at;
         if(at>=duration){recorder!.stop();return;}
         try {
+          const frame=Math.floor(at*options.fps/SECOND);
+          skippedTimelineFrames+=Math.max(0,frame-previousFrame-1);
+          previousFrame=frame;
+          const before=performance.now();
           render(at,true);
+          const elapsed=performance.now()-before;
+          maxRenderMs=Math.max(maxRenderMs,elapsed);
+          totalRenderMs+=elapsed;
+          samples++;
         } catch(error) {
           failure=error instanceof Error?error:new Error(String(error));
           recorder!.stop();

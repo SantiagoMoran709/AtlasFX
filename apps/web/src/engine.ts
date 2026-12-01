@@ -14,6 +14,16 @@ const IDLE_MEDIA_MS = 2500;
 export type ClipColorPreview = {id:string;color:NonNullable<Clip['color']>};
 
 export class Compositor {
+  private presentedVideo=new WeakMap<HTMLVideoElement,number>();
+  private observeExportFrames(video:HTMLVideoElement,clipId:string){
+    if(!this.scheduledBuffers || !video.requestVideoFrameCallback)return;
+    const report:VideoFrameRequestCallback=(_now,frame)=>{
+      if(this.elements.get(clipId)!==video)return;
+      this.presentedVideo.set(video,frame.mediaTime);
+      video.requestVideoFrameCallback(report);
+    };
+    video.requestVideoFrameCallback(report);
+  }
   private elements = new Map<string,HTMLVideoElement|HTMLAudioElement|HTMLImageElement>();
   private urls = new Map<string,string>();
   private lastUsed = new Map<string, number>();
@@ -25,6 +35,8 @@ export class Compositor {
   private grade = '';
   private titleRatio:CinemaSettings['ratio']=0;
   private titleViewport?:TitleViewport;
+  private measureTitles=false;
+  readonly titleBounds=new Map<string,{x:number;y:number;rotation:number;left:number;top:number;width:number;height:number}>();
   private scheduledBuffers?:Map<string,AudioBuffer>;
   private failed = new Set<string>();
   private meterSample?: ReturnType<AudioGraph['levels']>;
@@ -33,7 +45,7 @@ export class Compositor {
   private projectClips = new Set<string>();
   private lastActive=new Set<string>();private pendingSeek=new Set<string>();private previousTime=0;private sourceMapping=new Map<string,string>();
   constructor(private canvas: HTMLCanvasElement,private onError?: (message:string)=>void,private silent=false,
-    private invalidate?:()=>void) {}
+    private invalidate?:()=>void,private frames?:ReadonlyMap<string,ImageBitmap>) {}
   async connectAudio(project:Project) {
     this.graph??=new AudioGraph(false);await this.graph.resume();await this.graph.prepareDucking(project);return this.graph.destination.stream;
   }
@@ -45,6 +57,27 @@ export class Compositor {
   audioClock(){return this.graph?.context.currentTime;}
   async prepareExportAudio(p:Project,resources:Record<string,MediaResource>,signal:AbortSignal){if(this.graph)this.scheduledBuffers=await prepareAudio(this.graph.context,p,resources,signal);return !!this.scheduledBuffers;}
   startExportAudio(p:Project){return this.graph&&this.scheduledBuffers?this.graph.schedule(p,this.scheduledBuffers):this.audioClock();}
+  async prepareFirstFrame(render:()=>void, signal:AbortSignal){
+    // Rendering establishes the first clips and applies source-in seeks once metadata exists.
+    const deadline=performance.now()+15000;
+    while(true){
+      signal.throwIfAborted();
+      render();
+      let ready=true;
+      for(const id of this.lastActive){
+        const el=this.elements.get(id);
+        if(el instanceof HTMLMediaElement){
+          if(el.error)throw new Error(el.error.message);
+          ready &&= el.readyState>=2 && !el.seeking && !this.pendingSeek.has(id);
+        }else if(el instanceof HTMLImageElement){
+          ready &&= el.complete && el.naturalWidth>0;
+        }
+      }
+      if(ready)return;
+      if(performance.now()>deadline)throw new Error('No se pudo preparar el primer cuadro de la exportación.');
+      await new Promise(resolve=>setTimeout(resolve,10));
+    }
+  }
   meterLevels=()=>{
     const now=performance.now();
     if(!this.meterSample||now-this.meterSampleAt>=1000/30){
@@ -57,13 +90,15 @@ export class Compositor {
   previewClipVolume(id:string,value?:number){this.graph?.overrideClip(id,value);this.invalidate?.();}
   previewVoiceBand(band:'body'|'clarity'|'deEss',value?:number){this.graph?.previewVoiceBand(band,value);}
   monitorVolume(value:number){this.graph?.setMonitorVolume(value);}
-  render(project: Project, resources: Record<string, MediaResource>, at: number, playing: boolean, previewCinema?: CinemaSettings, colorPreview?: ClipColorPreview, titleViewport?:TitleViewport) {
+  render(project: Project, resources: Record<string, MediaResource>, at: number, playing: boolean, previewCinema?: CinemaSettings, colorPreview?: ClipColorPreview, titleViewport?:TitleViewport, measureTitles=false) {
     const ctx = this.canvas.getContext('2d')!;
     this.colorPreview=colorPreview;
     const cinema=previewCinema??project.settings.cinema;
     this.grade=cinemaGrade(cinema);
     this.titleRatio=cinema?.ratio??0;
     this.titleViewport=titleViewport;
+    this.measureTitles=measureTitles;
+    this.titleBounds.clear();
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     const needed = new Set<string>();
@@ -83,7 +118,7 @@ export class Compositor {
       const prepare = (clip: Clip, sampleAt: number, advance: boolean) => {
         const asset = project.assets[clip.assetId];
         const resource = resources[asset.id];
-        if (asset.generated || (this.scheduledBuffers && track.kind === 'audio')) return;
+        if (this.frames || asset.generated || (this.scheduledBuffers && track.kind === 'audio')) return;
         if (!resource) {
           if (this.elements.has(clip.id)) this.release(clip.id);
           return;
@@ -163,6 +198,7 @@ export class Compositor {
       element.addEventListener('error',failed);
       element.src = resource.url;
       this.elements.set(clip.id, element);
+      if(element instanceof HTMLVideoElement)this.observeExportFrames(element,clip.id);
       this.urls.set(clip.id, resource.url);
     }
     if (!(element instanceof HTMLMediaElement)) return;
@@ -181,8 +217,20 @@ export class Compositor {
       if (!hasEndFrame && Math.abs(element.currentTime - source) > .008) element.currentTime = source;
       this.pendingSeek.delete(clip.id);
     }
+    // Correct decoder start-up latency against scheduled export audio. Small
+    // rate changes avoid repeatedly interrupting the decoder with seeks.
+    let playbackRate = speed;
+    if (this.scheduledBuffers && element instanceof HTMLVideoElement && advancing &&
+        !element.paused && !element.seeking && element.readyState >= 2) {
+      const presented=this.presentedVideo.get(element);
+      const drift = source - (presented===undefined?element.currentTime:presented+.5/fps);
+      if (Math.abs(drift) > .25) element.currentTime = source;
+      else if (Math.abs(drift) > .25 / fps) {
+        playbackRate = Math.min(16, Math.max(.0625, speed + Math.min(.2, Math.max(-.2, drift * 4))));
+      }
+    }
     const envelope = fadeEnvelope(clip, at);
-    if (element.playbackRate !== speed) element.playbackRate = speed;
+    if (Math.abs(element.playbackRate - playbackRate) > .005) element.playbackRate = playbackRate;
     element.muted = this.silent || !!this.scheduledBuffers || !!clip.audioDetached;
     if (this.graph && !this.scheduledBuffers) {
       this.graph.attach(clip.id, element, track.id);
@@ -195,6 +243,7 @@ export class Compositor {
   }
 
   private drawable(id: string) {
+    if(this.frames)return this.frames.get(id);
     const element = this.elements.get(id);
     if (element instanceof HTMLVideoElement && element.readyState >= 2 && element.videoWidth) return element;
     if (element instanceof HTMLImageElement && element.complete && element.naturalWidth) return element;
@@ -224,10 +273,15 @@ export class Compositor {
       const y=top+(bottom-top)*title.y/100;
       ctx.translate(x,y);
       ctx.rotate(clip.rotation*Math.PI/180);
-      drawTitle(ctx,title,size,frameWidth,left+frameWidth-x);
+      const scaleX=clip.scaleX??1;
+      const scaleY=clip.scaleY??1;
+      ctx.scale(scaleX,scaleY);
+      const bounds=drawTitle(ctx,title,size,frameWidth,left+frameWidth-x,this.measureTitles);
+      if(this.measureTitles&&bounds)this.titleBounds.set(clip.id,{x,y,rotation:clip.rotation,left:bounds.left*scaleX,
+        top:bounds.top*scaleY,width:bounds.width*scaleX,height:bounds.height*scaleY});
     } else if (drawable) {
-      const w = drawable instanceof HTMLVideoElement ? drawable.videoWidth : drawable.naturalWidth;
-      const h = drawable instanceof HTMLVideoElement ? drawable.videoHeight : drawable.naturalHeight;
+      const w = drawable instanceof HTMLVideoElement ? drawable.videoWidth : drawable instanceof ImageBitmap ? drawable.width : drawable.naturalWidth;
+      const h = drawable instanceof HTMLVideoElement ? drawable.videoHeight : drawable instanceof ImageBitmap ? drawable.height : drawable.naturalHeight;
       const scale = Math.min(width / w, height / h) * clip.scale;
       if (clip.blurBackground) {
         const blur = Math.max(4, Math.min(width, height) * .025);
