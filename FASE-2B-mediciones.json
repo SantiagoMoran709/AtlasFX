@@ -1,0 +1,1925 @@
+{
+  "bbase": [
+    {
+      "source": {
+        "firstVideo": [
+          0.4,
+          1.4,
+          2.4,
+          3.4,
+          4.4
+        ],
+        "firstAudio": [
+          0.400021,
+          1.400021,
+          2.400021,
+          3.400021,
+          4.400021
+        ],
+        "flashes": 5,
+        "sounds": 5,
+        "maxOffsetMs": 0.021000000000270802,
+        "offsetMs": [
+          -0.020999999999993246,
+          -0.021000000000270802,
+          -0.020999999999382624
+        ],
+        "decodedFrames": 150,
+        "decodedTime": "00:00:05.00"
+      }
+    },
+    {
+      "duration": 5,
+      "fps": 30,
+      "native": false,
+      "samplePixels": false,
+      "size": 154876,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.36490066310033104,
+      "maxRenderMs": 1.300000011920929,
+      "skippedTimelineFrames": 0,
+      "firstVideo": [
+        0.6029,
+        1.435533,
+        2.434867,
+        3.435633,
+        4.435867
+      ],
+      "firstAudio": [
+        0.401104,
+        1.400438,
+        2.399792,
+        3.401312,
+        4.400646
+      ],
+      "flashes": 5,
+      "sounds": 5,
+      "maxOffsetMs": 201.79599999999996,
+      "offsetMs": [
+        201.79599999999996,
+        35.07499999999997,
+        35.22099999999995
+      ],
+      "decodedFrames": 151,
+      "decodedTime": "00:00:05.00",
+      "elapsed": 6.324,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 5.001366666666667,
+          "span": 5.001366666666667
+        },
+        "audio": {
+          "firstPTS": 0,
+          "lastEndPTS": 4.947958333333333,
+          "span": 4.947958333333333
+        }
+      },
+      "sha256": "c727465cb7369a277a6a527170e687c723db5b5cadff706ff61083619b8e4561"
+    }
+  ],
+  "bfix": [
+    {
+      "source": {
+        "firstVideo": [
+          0.4,
+          1.4,
+          2.4,
+          3.4,
+          4.4
+        ],
+        "firstAudio": [
+          0.400021,
+          1.400021,
+          2.400021,
+          3.400021,
+          4.400021
+        ],
+        "flashes": 5,
+        "sounds": 5,
+        "maxOffsetMs": 0.021000000000270802,
+        "offsetMs": [
+          -0.020999999999993246,
+          -0.021000000000270802,
+          -0.020999999999382624
+        ],
+        "decodedFrames": 150,
+        "decodedTime": "00:00:05.00"
+      }
+    },
+    {
+      "duration": 5,
+      "fps": 30,
+      "native": false,
+      "samplePixels": false,
+      "size": 154680,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.35755627005813206,
+      "maxRenderMs": 0.9000000059604645,
+      "skippedTimelineFrames": 0,
+      "firstVideo": [
+        0.744333,
+        1.577,
+        2.5764,
+        3.5783,
+        4.576667
+      ],
+      "firstAudio": [
+        0.400438,
+        1.399771,
+        2.399125,
+        3.400562,
+        4.399896
+      ],
+      "flashes": 5,
+      "sounds": 5,
+      "maxOffsetMs": 343.895,
+      "offsetMs": [
+        343.895,
+        177.27499999999986,
+        176.77099999999956
+      ],
+      "decodedFrames": 144,
+      "decodedTime": "00:00:05.16",
+      "elapsed": 5.78,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 5.1765,
+          "span": 5.1765
+        },
+        "audio": {
+          "firstPTS": 0,
+          "lastEndPTS": 4.947875,
+          "span": 4.947875
+        }
+      },
+      "sha256": "67a5f42a9bada7fc41493b4305773dbcc1ccbf35d90078cd3bc648afdb0bef2b"
+    }
+  ],
+  "bmatrix": [
+    {
+      "source": {
+        "firstVideo": [
+          0.4,
+          1.4,
+          2.4,
+          3.4,
+          4.4
+        ],
+        "firstAudio": [
+          0.400021,
+          1.400021,
+          2.400021,
+          3.400021,
+          4.400021
+        ],
+        "flashes": 5,
+        "sounds": 5,
+        "maxOffsetMs": 0.021000000000270802,
+        "offsetMs": [
+          -0.020999999999993246,
+          -0.021000000000270802,
+          -0.020999999999382624
+        ],
+        "decodedFrames": 150,
+        "decodedTime": "00:00:05.00"
+      }
+    },
+    {
+      "duration": 5,
+      "exportSeconds": 5.701,
+      "fps": 30,
+      "native": false,
+      "samplePixels": false,
+      "size": 152792,
+      "peakQueuedBytes": 151538,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.3430868175443729,
+      "maxRenderMs": 0.8999999761581421,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 9,
+      "peakWorkingSetBytes": 696430592,
+      "peakTempBytes": 0,
+      "leftoverJobs": 0,
+      "firstVideo": [
+        0.734133,
+        1.600333,
+        2.599567,
+        3.600733,
+        4.600333
+      ],
+      "firstAudio": [
+        0.400438,
+        1.399771,
+        2.399125,
+        3.400562,
+        4.399896
+      ],
+      "flashes": 5,
+      "sounds": 5,
+      "maxOffsetMs": 333.695,
+      "offsetMs": [
+        333.695,
+        200.44199999999978,
+        200.43699999999998
+      ],
+      "decodedFrames": 144,
+      "decodedTime": "00:00:05.16",
+      "elapsed": 6.134,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 5.1662,
+          "span": 5.1662
+        },
+        "audio": {
+          "firstPTS": 0,
+          "lastEndPTS": 4.947875,
+          "span": 4.947875
+        }
+      },
+      "sha256": "354b2e5b24f68c7952e5d87eaad3064b1e1c30890ef5019124178679109fb4f6"
+    },
+    {
+      "duration": 60,
+      "exportSeconds": 60.11,
+      "fps": 25,
+      "native": false,
+      "samplePixels": false,
+      "size": 2145946,
+      "peakQueuedBytes": 290110,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.3660094418134401,
+      "maxRenderMs": 1.699999988079071,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 111,
+      "peakWorkingSetBytes": 765788160,
+      "peakTempBytes": 0,
+      "leftoverJobs": 0,
+      "firstVideo": [
+        0.606633,
+        1.456267,
+        2.4389,
+        3.455,
+        4.440067,
+        5.4557
+      ],
+      "firstAudio": [
+        0.401771,
+        1.401104,
+        2.400458,
+        3.399812,
+        4.401771,
+        5.401125
+      ],
+      "flashes": 60,
+      "sounds": 60,
+      "maxOffsetMs": 204.862,
+      "offsetMs": [
+        204.862,
+        51.85400000000229,
+        48.47900000000038
+      ],
+      "decodedFrames": 1500,
+      "decodedTime": "00:01:00.00",
+      "elapsed": 60.684,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 59.99846666666667,
+          "span": 59.99846666666667
+        },
+        "audio": {
+          "firstPTS": 0,
+          "lastEndPTS": 59.94414583333333,
+          "span": 59.94414583333333
+        }
+      },
+      "sha256": "1f43a752142a02db47ba2739d234b7c4eb0968decf074b54ea955bd504023c12"
+    },
+    {
+      "duration": 60,
+      "exportSeconds": 60.135,
+      "fps": 30,
+      "native": false,
+      "samplePixels": false,
+      "size": 2170639,
+      "peakQueuedBytes": 247438,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.36701832305451754,
+      "maxRenderMs": 1.2000000178813934,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 111,
+      "peakWorkingSetBytes": 764956672,
+      "peakTempBytes": 0,
+      "leftoverJobs": 0,
+      "firstVideo": [
+        0.4455,
+        1.411733,
+        2.444267,
+        3.412633,
+        4.4447,
+        5.4113
+      ],
+      "firstAudio": [
+        0.400438,
+        1.399771,
+        2.399125,
+        3.400688,
+        4.400021,
+        5.399375
+      ],
+      "flashes": 60,
+      "sounds": 60,
+      "maxOffsetMs": 72.14599999999649,
+      "offsetMs": [
+        45.06199999999999,
+        41.57499999999814,
+        38.77499999999401
+      ],
+      "decodedFrames": 1800,
+      "decodedTime": "00:01:00.00",
+      "elapsed": 61.022,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 60.00466666666667,
+          "span": 60.00466666666667
+        },
+        "audio": {
+          "firstPTS": 0,
+          "lastEndPTS": 59.944583333333334,
+          "span": 59.944583333333334
+        }
+      },
+      "sha256": "f688c365f8193c447a68a562af377f6b4ddcd09afc808d1d30cdd7fb7b7be7b0"
+    }
+  ],
+  "bmatnat": [
+    {
+      "source": {
+        "firstVideo": [
+          0.4,
+          1.4,
+          2.4,
+          3.4,
+          4.4
+        ],
+        "firstAudio": [
+          0.400021,
+          1.400021,
+          2.400021,
+          3.400021,
+          4.400021
+        ],
+        "flashes": 5,
+        "sounds": 5,
+        "maxOffsetMs": 0.021000000000270802,
+        "offsetMs": [
+          -0.020999999999993246,
+          -0.021000000000270802,
+          -0.020999999999382624
+        ],
+        "decodedFrames": 150,
+        "decodedTime": "00:00:05.00"
+      }
+    },
+    {
+      "duration": 0,
+      "exportSeconds": 1.575,
+      "fps": 30,
+      "native": true,
+      "samplePixels": false,
+      "clockPattern": false,
+      "cancelled": true,
+      "memorySamples": 3,
+      "peakWorkingSetBytes": 726466560,
+      "peakTempBytes": 0,
+      "leftoverJobs": 0,
+      "elapsed": 1.995
+    },
+    {
+      "duration": 5,
+      "exportSeconds": 5.186,
+      "fps": 30,
+      "native": true,
+      "samplePixels": false,
+      "clockPattern": false,
+      "size": 40537,
+      "peakQueuedBytes": 21215,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.3827242529471451,
+      "maxRenderMs": 0.9000000059604645,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 9,
+      "peakWorkingSetBytes": 891285504,
+      "peakTempBytes": 48,
+      "leftoverJobs": 0,
+      "firstVideo": [
+        0.433333,
+        1.433333,
+        2.433333,
+        3.433333,
+        4.433333
+      ],
+      "firstAudio": [
+        0.447021,
+        1.447021,
+        2.448521,
+        3.446521,
+        4.448521
+      ],
+      "flashes": 5,
+      "sounds": 5,
+      "maxOffsetMs": 15.188000000000201,
+      "offsetMs": [
+        -13.687999999999978,
+        -15.187999999999757,
+        -15.188000000000201
+      ],
+      "decodedFrames": 148,
+      "decodedTime": "00:00:05.03",
+      "elapsed": 5.395,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 4.933333333333334,
+          "span": 4.933333333333334
+        },
+        "audio": {
+          "firstPTS": 0.018666666666666665,
+          "lastEndPTS": 5.0205,
+          "span": 5.001833333333333
+        }
+      },
+      "sha256": "2c51bc0de585926563a13084f6fcfd3589fd3f51f7358ec9d3408616d6409d46"
+    },
+    {
+      "duration": 60,
+      "exportSeconds": 60.242,
+      "fps": 25,
+      "native": true,
+      "samplePixels": false,
+      "clockPattern": false,
+      "size": 450407,
+      "peakQueuedBytes": 34977,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.3973625763332361,
+      "maxRenderMs": 1.899999976158142,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 111,
+      "peakWorkingSetBytes": 1151971328,
+      "peakTempBytes": 450407,
+      "leftoverJobs": 0,
+      "firstVideo": [
+        0.44,
+        1.44,
+        2.48,
+        3.44,
+        4.44,
+        5.4
+      ],
+      "firstAudio": [
+        0.446854,
+        1.444854,
+        2.444854,
+        3.445854,
+        4.444854,
+        5.444854
+      ],
+      "flashes": 60,
+      "sounds": 60,
+      "maxOffsetMs": 45.35399999999967,
+      "offsetMs": [
+        -6.853999999999971,
+        -5.85399999999936,
+        -4.85400000000169
+      ],
+      "decodedFrames": 1498,
+      "decodedTime": "00:01:00.04",
+      "elapsed": 61.075,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 59.92,
+          "span": 59.92
+        },
+        "audio": {
+          "firstPTS": 0.016666666666666666,
+          "lastEndPTS": 60.037,
+          "span": 60.02033333333333
+        }
+      },
+      "sha256": "2774b1586d81140b627812e021e515206c584dd7f52dca67a34e7a678c88674b"
+    },
+    {
+      "duration": 60,
+      "exportSeconds": 60.284,
+      "fps": 30,
+      "native": true,
+      "samplePixels": false,
+      "clockPattern": false,
+      "size": 490442,
+      "peakQueuedBytes": 45477,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.3811493612689352,
+      "maxRenderMs": 1.5,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 109,
+      "peakWorkingSetBytes": 1130778624,
+      "peakTempBytes": 412542,
+      "leftoverJobs": 0,
+      "firstVideo": [
+        0.433333,
+        1.466667,
+        2.433333,
+        3.433333,
+        4.433333,
+        5.433333
+      ],
+      "firstAudio": [
+        0.444021,
+        1.445521,
+        2.445021,
+        3.443521,
+        4.445021,
+        5.445521
+      ],
+      "flashes": 60,
+      "sounds": 60,
+      "maxOffsetMs": 45.52100000000081,
+      "offsetMs": [
+        -10.687999999999976,
+        -10.687999999998254,
+        -44.52100000000314
+      ],
+      "decodedFrames": 1798,
+      "decodedTime": "00:01:00.04",
+      "elapsed": 61.167,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 59.93333333333333,
+          "span": 59.93333333333333
+        },
+        "audio": {
+          "firstPTS": 0.015666666666666666,
+          "lastEndPTS": 60.039,
+          "span": 60.02333333333333
+        }
+      },
+      "sha256": "1d14e8973616967318e8cc28f97a6a503bf716a3b97e7fb63e6d105632fb4a77"
+    }
+  ],
+  "bcclock": [
+    {
+      "source": {
+        "firstVideo": [
+          0.4,
+          1.4,
+          2.4,
+          3.4,
+          4.4
+        ],
+        "firstAudio": [
+          0.400021,
+          1.400021,
+          2.400021,
+          3.400021,
+          4.400021
+        ],
+        "flashes": 5,
+        "sounds": 5,
+        "maxOffsetMs": 0.021000000000270802,
+        "offsetMs": [
+          -0.020999999999993246,
+          -0.021000000000270802,
+          -0.020999999999382624
+        ],
+        "decodedFrames": 150,
+        "decodedTime": "00:00:05.00"
+      }
+    },
+    {
+      "item": "5",
+      "duration": 5,
+      "exportSeconds": 6.209,
+      "fps": 30,
+      "native": false,
+      "samplePixels": false,
+      "clockPattern": true,
+      "size": 154876,
+      "peakQueuedBytes": 153622,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.35514950267104217,
+      "maxRenderMs": 0.800000011920929,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 11,
+      "peakWorkingSetBytes": 671698944,
+      "peakTempBytes": 0,
+      "leftoverJobs": 0,
+      "firstVideo": [
+        0.399367,
+        1.432133,
+        2.432,
+        3.432833,
+        4.398767
+      ],
+      "firstAudio": [
+        0.401771,
+        1.401104,
+        2.400458,
+        3.401979,
+        4.401312
+      ],
+      "flashes": 5,
+      "sounds": 5,
+      "maxOffsetMs": 31.54199999999996,
+      "offsetMs": [
+        -2.4039999999999617,
+        31.54199999999996,
+        -2.5449999999995754
+      ],
+      "decodedFrames": 151,
+      "decodedTime": "00:00:05.00",
+      "elapsed": 6.354,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 4.998600000000001,
+          "span": 4.998600000000001
+        },
+        "audio": {
+          "firstPTS": 0,
+          "lastEndPTS": 4.947958333333333,
+          "span": 4.947958333333333
+        }
+      },
+      "sha256": "3dce85489113cde8b5d73e3d64ba853b0b1613e46f80c0b846945731546f7066"
+    }
+  ],
+  "bcfinal": [
+    {
+      "source": {
+        "firstVideo": [
+          0.4,
+          1.4,
+          2.4,
+          3.4,
+          4.4
+        ],
+        "firstAudio": [
+          0.400021,
+          1.400021,
+          2.400021,
+          3.400021,
+          4.400021
+        ],
+        "flashes": 5,
+        "sounds": 5,
+        "maxOffsetMs": 0.021000000000270802,
+        "offsetMs": [
+          -0.020999999999993246,
+          -0.021000000000270802,
+          -0.020999999999382624
+        ],
+        "decodedFrames": 150,
+        "decodedTime": "00:00:05.00",
+        "sourceFramesSeen": 150,
+        "adjacentRepeats": 0,
+        "backwards": 0,
+        "sourceFramesAbsent": 0
+      }
+    },
+    {
+      "item": "5",
+      "duration": 5,
+      "exportSeconds": 5.949,
+      "fps": 30,
+      "native": false,
+      "samplePixels": false,
+      "clockPattern": false,
+      "size": 173580,
+      "peakQueuedBytes": 172326,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.33874172159772836,
+      "maxRenderMs": 1,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 11,
+      "peakWorkingSetBytes": 676388864,
+      "peakTempBytes": 0,
+      "leftoverJobs": 0,
+      "firstVideo": [
+        0.633333,
+        1.466267,
+        2.465633,
+        3.4665,
+        4.432633
+      ],
+      "firstAudio": [
+        0.401771,
+        1.401104,
+        2.400458,
+        3.401979,
+        4.401312
+      ],
+      "flashes": 5,
+      "sounds": 5,
+      "maxOffsetMs": 231.56200000000004,
+      "offsetMs": [
+        231.56200000000004,
+        65.17499999999998,
+        31.321000000000154
+      ],
+      "decodedFrames": 151,
+      "decodedTime": "00:00:05.03",
+      "sourceFramesSeen": 134,
+      "adjacentRepeats": 17,
+      "backwards": 0,
+      "sourceFramesAbsent": 16,
+      "elapsed": 6.531,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 5.032,
+          "span": 5.032
+        },
+        "audio": {
+          "firstPTS": 0,
+          "lastEndPTS": 4.947958333333333,
+          "span": 4.947958333333333
+        }
+      },
+      "sha256": "2972e7637fd25e30fcb67060a88f2500b4d00fe7e3a1e308104b8e111877543f"
+    },
+    {
+      "item": "60@25",
+      "duration": 60,
+      "exportSeconds": 60.794,
+      "fps": 25,
+      "native": false,
+      "samplePixels": false,
+      "clockPattern": false,
+      "size": 2370277,
+      "peakQueuedBytes": 316200,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.37645098574457486,
+      "maxRenderMs": 1.2999999821186066,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 113,
+      "peakWorkingSetBytes": 748916736,
+      "peakTempBytes": 0,
+      "leftoverJobs": 0,
+      "firstVideo": [
+        0.617033,
+        1.4504,
+        2.449767,
+        3.4495,
+        4.417167,
+        5.449533
+      ],
+      "firstAudio": [
+        0.400438,
+        1.399771,
+        2.399125,
+        3.398479,
+        4.400396,
+        5.39975
+      ],
+      "flashes": 60,
+      "sounds": 60,
+      "maxOffsetMs": 216.59500000000003,
+      "offsetMs": [
+        216.59500000000003,
+        47.261999999999915,
+        61.154999999999404
+      ],
+      "decodedFrames": 1502,
+      "decodedTime": "00:01:00.00",
+      "sourceFramesSeen": 1373,
+      "adjacentRepeats": 129,
+      "backwards": 0,
+      "sourceFramesAbsent": 427,
+      "elapsed": 62.435,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 60.0092,
+          "span": 60.0092
+        },
+        "audio": {
+          "firstPTS": 0,
+          "lastEndPTS": 59.94410416666666,
+          "span": 59.94410416666666
+        }
+      },
+      "sha256": "d651bf1d6fdad8c583648eb23434b562239e4d1f565b815266f67ae530018662"
+    },
+    {
+      "item": "60@30",
+      "duration": 60,
+      "exportSeconds": 60.784,
+      "fps": 30,
+      "native": false,
+      "samplePixels": false,
+      "clockPattern": false,
+      "size": 2415814,
+      "peakQueuedBytes": 274166,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.3669258538748416,
+      "maxRenderMs": 1.4000000059604645,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 113,
+      "peakWorkingSetBytes": 824582144,
+      "peakTempBytes": 0,
+      "leftoverJobs": 0,
+      "firstVideo": [
+        0.6007,
+        1.4338,
+        2.4672,
+        3.467033,
+        4.433333,
+        5.4327
+      ],
+      "firstAudio": [
+        0.401771,
+        1.401104,
+        2.400458,
+        3.401979,
+        4.401312,
+        5.400667
+      ],
+      "flashes": 60,
+      "sounds": 60,
+      "maxOffsetMs": 198.92900000000003,
+      "offsetMs": [
+        198.92900000000003,
+        61.830000000000496,
+        42.16300000000217
+      ],
+      "decodedFrames": 1801,
+      "decodedTime": "00:01:00.00",
+      "sourceFramesSeen": 1513,
+      "adjacentRepeats": 288,
+      "backwards": 0,
+      "sourceFramesAbsent": 287,
+      "elapsed": 62.53,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 60.00886666666667,
+          "span": 60.00886666666667
+        },
+        "audio": {
+          "firstPTS": 0,
+          "lastEndPTS": 59.944562499999996,
+          "span": 59.944562499999996
+        }
+      },
+      "sha256": "43c1d8b3f1de03caeb13f6730ed21629fd0f22b935f8e6a512e7c332c6bc871e"
+    }
+  ],
+  "bnfinal": [
+    {
+      "source": {
+        "firstVideo": [
+          0.4,
+          1.4,
+          2.4,
+          3.4,
+          4.4
+        ],
+        "firstAudio": [
+          0.400021,
+          1.400021,
+          2.400021,
+          3.400021,
+          4.400021
+        ],
+        "flashes": 5,
+        "sounds": 5,
+        "maxOffsetMs": 0.021000000000270802,
+        "offsetMs": [
+          -0.020999999999993246,
+          -0.021000000000270802,
+          -0.020999999999382624
+        ],
+        "decodedFrames": 150,
+        "decodedTime": "00:00:05.00",
+        "sourceFramesSeen": 150,
+        "adjacentRepeats": 0,
+        "backwards": 0,
+        "sourceFramesAbsent": 0
+      }
+    },
+    {
+      "item": "enospc",
+      "duration": 5,
+      "exportSeconds": 1.997,
+      "fps": 30,
+      "native": true,
+      "samplePixels": false,
+      "clockPattern": false,
+      "layers": false,
+      "diskFull": true,
+      "memorySamples": 4,
+      "peakWorkingSetBytes": 689913856,
+      "peakTempBytes": 0,
+      "leftoverJobs": 0,
+      "elapsed": 2.524
+    },
+    {
+      "item": "0",
+      "duration": 0,
+      "exportSeconds": 1.458,
+      "fps": 30,
+      "native": true,
+      "samplePixels": false,
+      "clockPattern": false,
+      "layers": false,
+      "cancelled": true,
+      "memorySamples": 3,
+      "peakWorkingSetBytes": 679149568,
+      "peakTempBytes": 0,
+      "leftoverJobs": 0,
+      "elapsed": 2.01
+    },
+    {
+      "item": "5",
+      "duration": 5,
+      "exportSeconds": 5.868,
+      "fps": 30,
+      "native": true,
+      "samplePixels": false,
+      "clockPattern": false,
+      "layers": false,
+      "events": [],
+      "size": 96910,
+      "peakQueuedBytes": 25554,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.3524916952234566,
+      "maxRenderMs": 1,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 11,
+      "peakWorkingSetBytes": 878751744,
+      "peakTempBytes": 96910,
+      "leftoverJobs": 0,
+      "firstVideo": [
+        0.466667,
+        1.466667,
+        2.5,
+        3.466667,
+        4.466667
+      ],
+      "firstAudio": [
+        0.448687,
+        1.448687,
+        2.448688,
+        3.448687,
+        4.448688
+      ],
+      "flashes": 5,
+      "sounds": 5,
+      "maxOffsetMs": 51.3119999999998,
+      "offsetMs": [
+        17.979999999999997,
+        51.3119999999998,
+        17.97900000000041
+      ],
+      "decodedFrames": 149,
+      "decodedTime": "00:00:05.02",
+      "sourceFramesSeen": 131,
+      "adjacentRepeats": 18,
+      "backwards": 0,
+      "sourceFramesAbsent": 19,
+      "elapsed": 6.392,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 4.966666666666667,
+          "span": 4.966666666666667
+        },
+        "audio": {
+          "firstPTS": 0.009666666666666667,
+          "lastEndPTS": 5.0115,
+          "span": 5.001833333333333
+        }
+      },
+      "sha256": "dc4ba5131fb2b7dd4a79b18ff3fa17c4675b30709ccdc23f25a078c20fceed10"
+    },
+    {
+      "item": "60@25",
+      "duration": 60,
+      "exportSeconds": 60.961,
+      "fps": 25,
+      "native": true,
+      "samplePixels": false,
+      "clockPattern": false,
+      "layers": false,
+      "events": [],
+      "size": 1493566,
+      "peakQueuedBytes": 31822,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.39716823993127653,
+      "maxRenderMs": 1.9000000059604645,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 112,
+      "peakWorkingSetBytes": 1139105792,
+      "peakTempBytes": 1493566,
+      "leftoverJobs": 0,
+      "firstVideo": [
+        0.48,
+        1.48,
+        2.48,
+        3.48,
+        4.48,
+        5.48
+      ],
+      "firstAudio": [
+        0.442021,
+        1.442021,
+        2.443521,
+        3.441521,
+        4.442021,
+        5.442521
+      ],
+      "flashes": 60,
+      "sounds": 60,
+      "maxOffsetMs": 38.479000000000156,
+      "offsetMs": [
+        37.978999999999985,
+        -2.0209999999991624,
+        37.978999999999985
+      ],
+      "decodedFrames": 1499,
+      "decodedTime": "00:01:00.04",
+      "sourceFramesSeen": 1361,
+      "adjacentRepeats": 137,
+      "backwards": 1,
+      "sourceFramesAbsent": 439,
+      "elapsed": 62.182,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 59.96,
+          "span": 59.96
+        },
+        "audio": {
+          "firstPTS": 0.013666666666666666,
+          "lastEndPTS": 60.0355,
+          "span": 60.02183333333333
+        }
+      },
+      "sha256": "d57ff397232fe40c73155bab545bdf0661a52f04782c49dcac665d9ab12755c7"
+    },
+    {
+      "item": "60@30",
+      "duration": 60,
+      "exportSeconds": 60.961,
+      "fps": 30,
+      "native": true,
+      "samplePixels": false,
+      "clockPattern": false,
+      "layers": false,
+      "events": [],
+      "size": 1576353,
+      "peakQueuedBytes": 31132,
+      "gaps": 0,
+      "canvasFlashes": [],
+      "meanRenderMs": 0.3934758467551141,
+      "maxRenderMs": 1.7000000178813934,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 112,
+      "peakWorkingSetBytes": 1196302336,
+      "peakTempBytes": 1310768,
+      "leftoverJobs": 0,
+      "firstVideo": [
+        0.466667,
+        1.466667,
+        2.466667,
+        3.5,
+        4.466667,
+        5.466667
+      ],
+      "firstAudio": [
+        0.442021,
+        1.443521,
+        2.442021,
+        3.442021,
+        4.442021,
+        5.442021
+      ],
+      "flashes": 60,
+      "sounds": 60,
+      "maxOffsetMs": 57.979,
+      "offsetMs": [
+        24.646,
+        24.646000000000612,
+        24.646000000004165
+      ],
+      "decodedFrames": 1799,
+      "decodedTime": "00:01:00.04",
+      "sourceFramesSeen": 1592,
+      "adjacentRepeats": 206,
+      "backwards": 1,
+      "sourceFramesAbsent": 208,
+      "elapsed": 62.824,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 59.96666666666667,
+          "span": 59.96666666666667
+        },
+        "audio": {
+          "firstPTS": 0.013666666666666666,
+          "lastEndPTS": 60.0355,
+          "span": 60.02183333333333
+        }
+      },
+      "sha256": "c4d9fc94f1bfe1c0cae0e48f5d9e79c9fbd396147be98586c834472e7a1c3d50"
+    }
+  ],
+  "bcpixel": [
+    {
+      "source": {
+        "packetTiming": {
+          "video": {
+            "firstPTS": 0,
+            "lastEndPTS": 5,
+            "span": 5
+          },
+          "audio": {
+            "firstPTS": -0.021333333333333333,
+            "lastEndPTS": 5,
+            "span": 5.021333333333333
+          }
+        },
+        "firstVideo": [
+          0.4,
+          1.4,
+          2.4,
+          3.4,
+          4.4
+        ],
+        "firstAudio": [
+          0.400021,
+          1.400021,
+          2.400021,
+          3.400021,
+          4.400021
+        ],
+        "flashes": 5,
+        "sounds": 5,
+        "maxOffsetMs": 0.021000000000270802,
+        "offsetMs": [
+          -0.020999999999993246,
+          -0.021000000000270802,
+          -0.020999999999382624
+        ],
+        "decodedFrames": 150,
+        "decodedTime": "00:00:05.00",
+        "sourceFramesSeen": 150,
+        "adjacentRepeats": 0,
+        "backwards": 0,
+        "sourceFramesAbsent": 0
+      }
+    },
+    {
+      "item": "5",
+      "duration": 5,
+      "exportSeconds": 5.945,
+      "fps": 30,
+      "native": false,
+      "samplePixels": true,
+      "clockPattern": false,
+      "layers": false,
+      "events": [],
+      "size": 172245,
+      "peakQueuedBytes": 170991,
+      "gaps": 0,
+      "canvasFlashes": [
+        0.578667,
+        1.429333,
+        2.509333,
+        3.429333,
+        4.408
+      ],
+      "meanRenderMs": 4.761461794376373,
+      "maxRenderMs": 22.900000005960464,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 11,
+      "peakWorkingSetBytes": 674172928,
+      "peakTempBytes": 0,
+      "leftoverJobs": 0,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 5.002633333333334,
+          "span": 5.002633333333334
+        },
+        "audio": {
+          "firstPTS": 0,
+          "lastEndPTS": 4.947958333333333,
+          "span": 4.947958333333333
+        }
+      },
+      "firstVideo": [
+        0.6025,
+        1.436567,
+        2.468367,
+        3.438967,
+        4.438233
+      ],
+      "firstAudio": [
+        0.401771,
+        1.401104,
+        2.400458,
+        3.401979,
+        4.401312
+      ],
+      "flashes": 5,
+      "sounds": 5,
+      "maxOffsetMs": 200.72900000000004,
+      "offsetMs": [
+        200.72900000000004,
+        67.90900000000022,
+        36.921000000000426
+      ],
+      "decodedFrames": 151,
+      "decodedTime": "00:00:05.00",
+      "sourceFramesSeen": 141,
+      "adjacentRepeats": 10,
+      "backwards": 0,
+      "sourceFramesAbsent": 9,
+      "elapsed": 6.57,
+      "sha256": "3278865986522be12ac8c970411a37ac7041b2e6a763b17adbee47b45083e0ac"
+    }
+  ],
+  "blayers": [
+    {
+      "source": {
+        "packetTiming": {
+          "video": {
+            "firstPTS": 0,
+            "lastEndPTS": 5,
+            "span": 5
+          },
+          "audio": {
+            "firstPTS": -0.021333333333333333,
+            "lastEndPTS": 5,
+            "span": 5.021333333333333
+          }
+        },
+        "firstVideo": [
+          0.4,
+          1.4,
+          2.4,
+          3.4,
+          4.4
+        ],
+        "firstAudio": [
+          0.400021,
+          1.400021,
+          2.400021,
+          3.400021,
+          4.400021
+        ],
+        "flashes": 5,
+        "sounds": 5,
+        "maxOffsetMs": 0.021000000000270802,
+        "offsetMs": [
+          -0.020999999999993246,
+          -0.021000000000270802,
+          -0.020999999999382624
+        ],
+        "decodedFrames": 150,
+        "decodedTime": "00:00:05.00"
+      }
+    },
+    {
+      "item": "5",
+      "duration": 5,
+      "exportSeconds": 5.954,
+      "fps": 30,
+      "native": false,
+      "samplePixels": true,
+      "clockPattern": false,
+      "layers": true,
+      "events": [
+        {
+          "name": "render",
+          "ms": 28.900000005960464,
+          "at": 0,
+          "playing": false,
+          "audio": 0,
+          "media": [
+            {
+              "playhead": 0,
+              "ready": 0,
+              "seeking": false
+            }
+          ]
+        },
+        {
+          "name": "recorder-start",
+          "ms": 741.6999999880791
+        },
+        {
+          "name": "audio-scheduled",
+          "ms": 742.5999999940395,
+          "epoch": 0.712,
+          "sampleRate": 48000,
+          "baseLatency": 0.01
+        },
+        {
+          "name": "render",
+          "ms": 743.6999999880791,
+          "at": 0,
+          "playing": true,
+          "audio": 0.712,
+          "media": [
+            {
+              "playhead": 0,
+              "pts": 0,
+              "ready": 4,
+              "seeking": false
+            }
+          ]
+        },
+        {
+          "name": "render",
+          "ms": 1141.199999988079,
+          "at": 0.4,
+          "playing": true,
+          "audio": 1.112,
+          "media": [
+            {
+              "playhead": 0.4,
+              "pts": 0.133333,
+              "ready": 1,
+              "seeking": true
+            }
+          ]
+        },
+        {
+          "name": "render",
+          "ms": 2144.4000000059605,
+          "at": 1.4,
+          "playing": true,
+          "audio": 2.112,
+          "media": [
+            {
+              "playhead": 1.364211,
+              "pts": 1.333333,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 1.9,
+              "pts": 1.9,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 2,
+              "pts": 2,
+              "ready": 4,
+              "seeking": false
+            }
+          ]
+        },
+        {
+          "name": "render",
+          "ms": 2662.300000011921,
+          "at": 1.909333,
+          "playing": true,
+          "audio": 2.632,
+          "media": [
+            {
+              "playhead": 1.878088,
+              "pts": 1.866667,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 1.909333,
+              "pts": 1.9,
+              "ready": 1,
+              "seeking": true
+            },
+            {
+              "playhead": 2,
+              "pts": 2,
+              "ready": 4,
+              "seeking": false
+            }
+          ]
+        },
+        {
+          "name": "render",
+          "ms": 2742.5999999940395,
+          "at": 2,
+          "playing": true,
+          "audio": 2.712,
+          "media": [
+            {
+              "playhead": 1.943587,
+              "pts": 1.966667,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 1.951575,
+              "pts": 1.933333,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 2,
+              "pts": 2,
+              "ready": 4,
+              "seeking": false
+            }
+          ]
+        },
+        {
+          "name": "render",
+          "ms": 3146.199999988079,
+          "at": 2.4,
+          "playing": true,
+          "audio": 3.112,
+          "media": [
+            {
+              "playhead": 2.082244,
+              "pts": 2.1,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 2.347846,
+              "pts": 2.366667,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 2.3303,
+              "pts": 2.333333,
+              "ready": 4,
+              "seeking": false
+            }
+          ]
+        },
+        {
+          "name": "render",
+          "ms": 4146.5999999940395,
+          "at": 3.4,
+          "playing": true,
+          "audio": 4.112,
+          "media": [
+            {
+              "playhead": 2.082244,
+              "pts": 2.1,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 3.361873,
+              "pts": 3.366667,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 3.379132,
+              "pts": 3.366667,
+              "ready": 4,
+              "seeking": false
+            }
+          ]
+        },
+        {
+          "name": "render",
+          "ms": 5145.9000000059605,
+          "at": 4.4,
+          "playing": true,
+          "audio": 5.112,
+          "media": [
+            {
+              "playhead": 2.082244,
+              "pts": 2.1,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 4.349933,
+              "pts": 4.366667,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 4.366074,
+              "pts": 4.366667,
+              "ready": 4,
+              "seeking": false
+            }
+          ]
+        }
+      ],
+      "size": 178805,
+      "peakQueuedBytes": 177551,
+      "gaps": 0,
+      "canvasFlashes": [
+        0.408,
+        1.429333,
+        2.48,
+        3.408,
+        4.429333
+      ],
+      "meanRenderMs": 5.640863786900162,
+      "maxRenderMs": 24.200000017881393,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 11,
+      "peakWorkingSetBytes": 708423680,
+      "peakTempBytes": 0,
+      "leftoverJobs": 0,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 5.0029,
+          "span": 5.0029
+        },
+        "audio": {
+          "firstPTS": 0,
+          "lastEndPTS": 4.947958333333333,
+          "span": 4.947958333333333
+        }
+      },
+      "firstVideo": [
+        0.436367,
+        1.436033,
+        2.4364,
+        3.4374,
+        4.436467
+      ],
+      "firstAudio": [
+        0.401771,
+        1.401104,
+        2.400458,
+        3.401979,
+        4.401312
+      ],
+      "flashes": 5,
+      "sounds": 5,
+      "maxOffsetMs": 35.94199999999992,
+      "offsetMs": [
+        34.59600000000002,
+        35.94199999999992,
+        35.15500000000049
+      ],
+      "decodedFrames": 150,
+      "decodedTime": "00:00:05.00",
+      "elapsed": 6.443,
+      "sha256": "3bce024b50d7a0280d1f866473f12a5f25b5fc372cf23877e3e44ba419a25c7b"
+    }
+  ],
+  "bnlayers": [
+    {
+      "source": {
+        "packetTiming": {
+          "video": {
+            "firstPTS": 0,
+            "lastEndPTS": 5,
+            "span": 5
+          },
+          "audio": {
+            "firstPTS": -0.021333333333333333,
+            "lastEndPTS": 5,
+            "span": 5.021333333333333
+          }
+        },
+        "firstVideo": [
+          0.4,
+          1.4,
+          2.4,
+          3.4,
+          4.4
+        ],
+        "firstAudio": [
+          0.400021,
+          1.400021,
+          2.400021,
+          3.400021,
+          4.400021
+        ],
+        "flashes": 5,
+        "sounds": 5,
+        "maxOffsetMs": 0.021000000000270802,
+        "offsetMs": [
+          -0.020999999999993246,
+          -0.021000000000270802,
+          -0.020999999999382624
+        ],
+        "decodedFrames": 150,
+        "decodedTime": "00:00:05.00"
+      }
+    },
+    {
+      "item": "5",
+      "duration": 5,
+      "exportSeconds": 6.092,
+      "fps": 30,
+      "native": true,
+      "samplePixels": true,
+      "clockPattern": false,
+      "layers": true,
+      "events": [
+        {
+          "name": "render",
+          "ms": 88.90000000596046,
+          "at": 0,
+          "playing": false,
+          "audio": 0,
+          "media": [
+            {
+              "playhead": 0,
+              "ready": 0,
+              "seeking": false
+            }
+          ]
+        },
+        {
+          "name": "recorder-start",
+          "ms": 796.0999999940395
+        },
+        {
+          "name": "audio-scheduled",
+          "ms": 796.7000000178814,
+          "epoch": 0.7013333333333334,
+          "sampleRate": 48000,
+          "baseLatency": 0.01
+        },
+        {
+          "name": "render",
+          "ms": 797.5999999940395,
+          "at": 0,
+          "playing": true,
+          "audio": 0.7013333333333334,
+          "media": [
+            {
+              "playhead": 0,
+              "pts": 0,
+              "ready": 4,
+              "seeking": false
+            }
+          ]
+        },
+        {
+          "name": "render",
+          "ms": 1195.4000000059605,
+          "at": 0.4,
+          "playing": true,
+          "audio": 1.1013333333333333,
+          "media": [
+            {
+              "playhead": 0.4,
+              "pts": 0.133333,
+              "ready": 1,
+              "seeking": true
+            }
+          ]
+        },
+        {
+          "name": "render",
+          "ms": 2199.4000000059605,
+          "at": 1.4,
+          "playing": true,
+          "audio": 2.112,
+          "media": [
+            {
+              "playhead": 1.368973,
+              "pts": 1.366667,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 1.9,
+              "pts": 1.9,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 2,
+              "pts": 2,
+              "ready": 4,
+              "seeking": false
+            }
+          ]
+        },
+        {
+          "name": "render",
+          "ms": 2719.2000000178814,
+          "at": 1.92,
+          "playing": true,
+          "audio": 2.632,
+          "media": [
+            {
+              "playhead": 1.877236,
+              "pts": 1.866667,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 1.92,
+              "pts": 1.9,
+              "ready": 1,
+              "seeking": true
+            },
+            {
+              "playhead": 2,
+              "pts": 2,
+              "ready": 4,
+              "seeking": false
+            }
+          ]
+        },
+        {
+          "name": "render",
+          "ms": 2796.5,
+          "at": 2,
+          "playing": true,
+          "audio": 2.7013333333333334,
+          "media": [
+            {
+              "playhead": 1.968059,
+              "pts": 1.966667,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 1.961836,
+              "pts": 1.933333,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 2,
+              "pts": 2,
+              "ready": 4,
+              "seeking": false
+            }
+          ]
+        },
+        {
+          "name": "render",
+          "ms": 3199.9000000059605,
+          "at": 2.4,
+          "playing": true,
+          "audio": 3.112,
+          "media": [
+            {
+              "playhead": 2.079045,
+              "pts": 2.066667,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 2.36386,
+              "pts": 2.366667,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 2.335412,
+              "pts": 2.333333,
+              "ready": 4,
+              "seeking": false
+            }
+          ]
+        },
+        {
+          "name": "render",
+          "ms": 4201.5999999940395,
+          "at": 3.4,
+          "playing": true,
+          "audio": 4.112,
+          "media": [
+            {
+              "playhead": 2.079045,
+              "pts": 2.066667,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 3.353878,
+              "pts": 3.366667,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 3.371449,
+              "pts": 3.366667,
+              "ready": 4,
+              "seeking": false
+            }
+          ]
+        },
+        {
+          "name": "render",
+          "ms": 5203.0999999940395,
+          "at": 4.4,
+          "playing": true,
+          "audio": 5.112,
+          "media": [
+            {
+              "playhead": 2.079045,
+              "pts": 2.066667,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 4.353375,
+              "pts": 4.366667,
+              "ready": 4,
+              "seeking": false
+            },
+            {
+              "playhead": 4.361874,
+              "pts": 4.333333,
+              "ready": 4,
+              "seeking": false
+            }
+          ]
+        }
+      ],
+      "size": 112981,
+      "peakQueuedBytes": 28875,
+      "gaps": 0,
+      "canvasFlashes": [
+        0.418667,
+        1.450667,
+        2.498667,
+        3.418667,
+        4.44
+      ],
+      "meanRenderMs": 5.78239202628104,
+      "maxRenderMs": 20.900000005960464,
+      "skippedTimelineFrames": 0,
+      "memorySamples": 11,
+      "peakWorkingSetBytes": 866607104,
+      "peakTempBytes": 112981,
+      "leftoverJobs": 0,
+      "packetTiming": {
+        "video": {
+          "firstPTS": 0,
+          "lastEndPTS": 4.966666666666667,
+          "span": 4.966666666666667
+        },
+        "audio": {
+          "firstPTS": 0.013666666666666666,
+          "lastEndPTS": 5.015,
+          "span": 5.001333333333333
+        }
+      },
+      "firstVideo": [
+        0.466667,
+        1.5,
+        2.5,
+        3.466667,
+        4.466667
+      ],
+      "firstAudio": [
+        0.442854,
+        1.440854,
+        2.440854,
+        3.442854,
+        4.441354
+      ],
+      "flashes": 5,
+      "sounds": 5,
+      "maxOffsetMs": 59.14600000000014,
+      "offsetMs": [
+        23.812999999999974,
+        59.14600000000014,
+        25.313000000000585
+      ],
+      "decodedFrames": 149,
+      "decodedTime": "00:00:05.02",
+      "elapsed": 6.468,
+      "sha256": "cf5f73a48ae028b97a6b06f77b9aee188b6b54ec639e7d27e94f03cc8d0f1fa8"
+    }
+  ]
+}
